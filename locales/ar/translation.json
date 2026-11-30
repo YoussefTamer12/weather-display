@@ -1,0 +1,17 @@
+{
+    "Cairo": "القاهرة",
+    "date": "التاريخ",
+    "temperature": "درجة الحرارة",
+    "description": "الوصف",
+    "min": "الصغرى",
+    "max": "الكبرى",
+    "loading": "جار التحميل",
+    "clear sky": "سماء صافية",
+    "few clouds": "غيوم قليلة",
+    "light rain": "أمطار خفيفة",
+    "scattered clouds": "غيوم متفرقة",
+    "broken clouds": "غيوم متكسرة",
+    "shower rain": "أمطار غزيرة",
+    "rain": "أمطار",
+    "thunderstorm": "عاصفة رعدية"
+}
