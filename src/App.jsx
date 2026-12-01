@@ -21,6 +21,7 @@ const theme = createTheme({
 function App() {
     // c1fb1551f8bb9a9a1bf12beb16b9056f  api-key
 
+
     const { t , i18n} = useTranslation();
     const [locale, setLocale] = useState('ar');
     const[date, setDate] = useState('');
@@ -34,11 +35,19 @@ function App() {
 
     useEffect(() => {
   moment.locale(locale);
-  i18n.changeLanguage(locale);
   setDate(moment().format('dddd DD-MM-YYYY'));
-}, [locale, i18n]);
+}, [locale]);
 
 useEffect(() => {
+  console.log("Current language:", i18n.language);
+
+console.log(
+  "Arabic loaded:",
+  i18n.hasResourceBundle('ar', 'translation')
+);
+
+console.log("Cairo:", t('Cairo'));
+console.log("Clear sky:", t('clear sky'));
   let isMounted = true;
 
   const fetchWeatherData = async () => {
@@ -99,7 +108,7 @@ useEffect(() => {
               {/* templeture */}
               <div style={{display:'flex',alignItems:'center',justifyContent:'center'}}>
                 <Typography variant="h1" sx={{ textAlign:locale==='ar' ? 'right' : 'left' }}>
-                {weatherData.number !== null ? `${weatherData.number}°C` : t('')}
+                {weatherData.number !== null ? `${weatherData.number}°C` : t('lo')}
                   </Typography>
                 {/* todo:image */}
                 {/* {weatherData ? <img src={`https://openweathermap.org/img/wn/${weatherData.icon}@2x.png`} alt={weatherData.description} /> : 'Loading'} */}
@@ -130,7 +139,7 @@ useEffect(() => {
               i18n.changeLanguage('ar');
               moment.locale('ar');
             }
-            setDate(moment().format('dddd DD-MM-YYYY'));
+            // setDate(moment().format('dddd DD-MM-YYYY'));
           }}>
             {locale === 'ar' ? 'انجليزي' : 'Arabic'}
           </Button>
